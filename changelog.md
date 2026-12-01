@@ -1,3 +1,11 @@
+## 1.3.101 *\[2026-12-01\]*
+
+### Bug fixes
+
+#### hata.ext.plugin_loader
+- Fix `PluginLoader._load_all` tried to load ALL unlocked plugins,
+    it should have also ignore all already loaded plugins too, turns out.
+
 ## 1.3.100 *\[2026-10-20\]*
 
 - Add audit log detail converters for `message_id`, `unique_count`, `unique_overflow` keys.

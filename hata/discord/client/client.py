@@ -397,7 +397,7 @@ class Client(
         shard_count : `int`, Optional (Keyword only)
             The client's shard count. If passed as lower as the recommended one, will reshard itself.
         
-        should_request_users : `int`, Optional (Keyword only)
+        should_request_users : `bool`, Optional (Keyword only)
             Whether the client should try to request the users of it's guilds.
         
         status : ``None | str | Status``, Optional (Keyword only)

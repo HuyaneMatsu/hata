@@ -196,13 +196,14 @@ class ShardUserRequester:
 
 if CACHE_PRESENCE:
     def should_request_users_of(client, guild):
-        if client._should_request_users:
+        if not client._should_request_users:
+            should_request_users = False
+        
+        else:
             if client.intents & INTENT_MASK_GUILD_PRESENCES:
                 should_request_users = guild.large
             else:
                 should_request_users = True
-        else:
-            should_request_users = False
         
         return should_request_users
 

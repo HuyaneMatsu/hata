@@ -1043,7 +1043,7 @@ class PluginLoader(RichAttributeErrorBaseType):
         PluginError
             If any plugin failed to load correctly.
         """
-        plugins = [plugin for plugin in PLUGINS.values() if not plugin._locked]
+        plugins = [plugin for plugin in PLUGINS.values() if not plugin._locked and plugin._state != PLUGIN_STATE_LOADED]
         plugins, plugin_trees = self._pull_previously_failed_plugin_trees(plugins)
         plugin_trees = _build_and_sort_plugin_trees(plugins, plugin_trees, False)
         
